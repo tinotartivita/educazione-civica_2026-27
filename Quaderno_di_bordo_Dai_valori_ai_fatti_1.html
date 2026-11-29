@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153e65">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Quaderno di bordo – Dai valori ai fatti</title>
+<style>
+:root{
+ --ink:#18283a;--muted:#586b7d;--navy:#172f4d;--blue:#2768a6;--teal:#138b91;
+ --coral:#e56b53;--gold:#e4a43b;--purple:#8060bd;--green:#34835c;
+ --paper:#f5f3ed;--white:#fff;--line:#dce3e8;--shadow:0 12px 30px rgba(27,48,72,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.62 "Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:relative;overflow:hidden;color:white;background:var(--navy);padding:26px 19px 30px}
+header:before{content:"";position:absolute;right:-75px;top:-105px;width:290px;height:290px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 34px #ffffff08,0 0 0 68px #ffffff05}
+header:after{content:"";position:absolute;right:27px;bottom:-45px;width:115px;height:115px;border-radius:32px;transform:rotate(25deg);background:linear-gradient(135deg,#13a1a0,#e5a33b);opacity:.2}
+header .wrap,main,.bottom{max-width:720px;margin:auto;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:.73rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:#b8e9e6;background:#ffffff12;border:1px solid #ffffff25;padding:6px 10px;border-radius:999px}
+h1{font-family:"Manrope","Atkinson Hyperlegible",sans-serif;font-size:clamp(1.85rem,7vw,2.45rem);font-weight:800;line-height:1.08;letter-spacing:-.045em;margin:15px 0 10px;max-width:420px}
+header p{max-width:430px;color:#d9e7f2;margin:0;font-size:.97rem}
+.hero-mark{margin-top:22px;display:flex;align-items:center;gap:9px;font-size:.78rem;color:#c5d8e8;font-weight:700}
+.hero-mark span{display:inline-block;width:7px;height:7px;background:#f1b85a;border-radius:50%}
+main{padding:14px 13px 112px}
+.card{background:var(--white);border:1px solid #e3e5e4;border-radius:22px;padding:18px;margin:13px 0;box-shadow:var(--shadow)}
+.intro{position:relative;border:0;background:#fff;overflow:hidden;padding:18px 17px 16px}
+.intro:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--teal),var(--gold))}
+.intro-title{font-family:"Manrope",sans-serif;display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;letter-spacing:-.025em}
+.intro-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#e8f4f3;font-size:1.15rem}
+.intro p{font-size:.92rem;color:var(--muted);margin:10px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 10px}
+.step{background:#f4f7f8;border-radius:13px;padding:10px 8px;text-align:center;font-size:.74rem;font-weight:750;color:#354b5d}
+.step .step-icon{display:block;font-size:1.15rem;margin-bottom:3px}
+.recap{display:grid;gap:9px;margin:12px 0}
+.recap-item{border:1px solid #e1e9ee;border-radius:13px;background:#f8fbfc;padding:11px 12px}
+.recap-item b{font-family:"Manrope",sans-serif;color:var(--navy);font-size:.91rem}
+.recap-item p{margin:5px 0 0;font-size:.88rem;color:#354b5d;line-height:1.5}
+.navrow{display:flex;gap:8px;margin:12px 0 2px}
+.btn{border:0;border-radius:13px;padding:11px 14px;font:inherit;font-weight:800;cursor:pointer;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.97)}
+.primary{background:var(--navy);color:white;flex:1;box-shadow:0 4px 12px #172f4d25}
+.secondary{background:#edf1f4;color:#263c50}
+.small{padding:8px 11px;font-size:.88rem}
+.status{font-size:.77rem;color:#607587;text-align:center;min-height:20px;margin-top:8px}
+.progressbox{display:none;position:sticky;top:0;z-index:5;background:#f5f3edee;padding:10px 0 12px;backdrop-filter:blur(14px)}
+.progresslabel{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:800;color:#526779;margin:0 1px 7px}
+.progresslabel #progressText{color:var(--navy)}
+.progressline{height:7px;background:#d9e1e4;border-radius:100px;overflow:hidden}
+.progressfill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#67b99b);border-radius:100px;transition:width .25s ease}
+.module-nav{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:9px 1px 3px;margin:0}
+.module-nav::-webkit-scrollbar{display:none}
+.dot{flex:0 0 35px;width:35px;height:35px;border:0;border-radius:12px;background:#e2e7e8;color:#4e6476;font-size:.82rem;font-weight:900;padding:0}
+.dot.active{background:var(--navy);color:white;box-shadow:0 4px 10px #172f4d30;transform:translateY(-1px)}
+.dot.done{background:#c9e6d9;color:#226347}
+.module{display:none;position:relative;overflow:hidden;border:0;padding:0 18px 20px}
+.module.active{display:block;animation:appear .24s ease}
+@keyframes appear{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.module:before{content:"";height:7px;display:block;margin:0 -18px 17px;background:var(--section,var(--teal))}
+.module:nth-of-type(1){--section:var(--coral)}.module:nth-of-type(2){--section:var(--blue)}.module:nth-of-type(3){--section:var(--gold)}.module:nth-of-type(4){--section:var(--purple)}.module:nth-of-type(5){--section:var(--teal)}.module:nth-of-type(6){--section:var(--green)}.module:nth-of-type(7){--section:var(--coral)}.module:nth-of-type(8){--section:var(--navy)}
+.module h2{font-family:"Manrope",sans-serif;display:flex;align-items:flex-start;gap:10px;color:var(--navy);font-size:1.28rem;font-weight:800;line-height:1.22;letter-spacing:-.035em;margin:0 0 8px}
+.module h2:before{content:attr(data-icon);display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:14px;background:color-mix(in srgb,var(--section) 13%,white);font-size:1.25rem}
+.slide{display:inline-block;margin:4px 0 3px;padding:5px 9px;border-radius:8px;background:color-mix(in srgb,var(--section) 13%,white);color:var(--section);font-size:.72rem;font-weight:900;letter-spacing:.07em}
+.desc{font-size:.9rem;color:var(--muted);margin:9px 0 17px;padding-bottom:13px;border-bottom:1px solid #edf0f1}
+label.q{font-family:"Manrope",sans-serif;display:block;font-weight:800;font-size:.98rem;line-height:1.42;margin:16px 0 7px;color:#243b50}
+label.q:before{content:"";display:inline-block;width:5px;height:13px;border-radius:4px;background:var(--section);margin-right:8px;vertical-align:-1px}
+textarea,input[type=text]{width:100%;border:1.5px solid #d5dfe5;border-radius:13px;padding:12px 13px;font:inherit;background:#fbfcfd;color:var(--ink);min-height:47px;box-shadow:0 2px 5px #21394b05}
+textarea{min-height:83px;resize:vertical}
+textarea:focus,input:focus{outline:3px solid color-mix(in srgb,var(--section) 24%,white);border-color:var(--section)}
+textarea::placeholder,input::placeholder{color:#8798a5}
+.choice{display:flex;align-items:flex-start;gap:11px;border:1.5px solid #dbe3e7;border-radius:14px;padding:12px;margin:8px 0;background:#fbfcfd;font-size:.92rem}
+.choice:has(input:checked){border-color:var(--section);background:color-mix(in srgb,var(--section) 8%,white)}
+.choice input{margin-top:4px;accent-color:var(--section);transform:scale(1.15)}
+fieldset{border:0;padding:0;margin:13px 0}legend{font-weight:800;margin-bottom:8px;line-height:1.4;color:#243b50}
+.callout{background:#f0f6fa;border:0;border-left:4px solid var(--blue);border-radius:13px;padding:13px 14px;font-size:.92rem;margin:14px 0;color:#294358}
+.callout.teal{background:#eaf7f5;border-color:var(--teal)}.callout.gold{background:#fff5e3;border-color:var(--gold)}.callout.violet{background:#f2eefb;border-color:var(--purple)}.callout.green{background:#eaf5ee;border-color:var(--green)}
+.timeline{display:grid;grid-template-columns:70px 1fr;gap:8px 9px;align-items:center;margin:10px 0}
+.timeline strong{border-radius:10px;background:color-mix(in srgb,var(--section) 13%,white);color:var(--section);padding:10px 5px;text-align:center;font-size:.83rem;font-weight:900}
+.timeline input{min-height:42px;padding:9px 10px}
+h3{font-family:"Manrope",sans-serif;font-size:1.02rem;font-weight:800;margin:17px 0 7px;color:var(--navy)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid #dce3e8;padding:10px 13px calc(10px + env(safe-area-inset-bottom));display:flex;gap:9px;z-index:8;box-shadow:0 -8px 22px #19344c0b;backdrop-filter:blur(15px)}
+.bottom button{flex:1;min-height:49px}
+#prev:disabled{opacity:.35}
+footer{color:#708191;font-size:.78rem;padding:10px 4px}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+textarea,input,button{font-size:16px}
+@media(max-width:420px){
+ header{padding:24px 17px 27px}h1{font-size:2rem}main{padding:10px 10px 108px}
+ .card{padding:16px;border-radius:19px}.module{padding:0 15px 18px}.module:before{margin:0 -15px 15px}
+ .module h2{font-size:1.18rem}.module h2:before{width:39px;height:39px;flex-basis:39px;border-radius:13px}
+ .desc{font-size:.87rem}.steps{gap:5px}.step{padding:8px 4px;font-size:.7rem}.module-nav{gap:6px}
+}
+@media(min-width:650px){main{padding:20px 16px 115px}.card{padding:22px}.module{padding:0 23px 24px}.module:before{margin:0 -23px 20px}}
+@media print{
+ body{background:white;font-size:11pt}header{background:white!important;color:black!important;padding:0 0 10px;border-bottom:1px solid black}header:before,header:after{display:none}header p{color:#333}
+ main{max-width:none;padding:0}.progressbox,.module-nav,.bottom,.navrow,.status,.intro{display:none!important}
+ .card{box-shadow:none;border:0;border-radius:0;padding:6px 0;margin:0}.module{display:block!important;page-break-inside:avoid}.module:before{display:none}.module h2{font-size:13pt}.module h2:before{display:none}.desc{color:black}.callout{border:1px solid #888;background:white!important}.choice{padding:5px;border:0}textarea,input[type=text]{border:0;border-bottom:1px solid #888;border-radius:0;min-height:28px;padding:2px}footer{display:none}
+}
+
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.match-col{border:1px solid #dfe7eb;border-radius:14px;overflow:hidden;background:#fbfcfd}
+.match-col h4{margin:0;padding:9px 10px;background:#eaf1f5;color:#243f58;font-size:.78rem;letter-spacing:.04em}
+.match-item{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-top:1px solid #e6ecef;font-size:.84rem;line-height:1.42}
+.match-item b{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:8px;background:#dcebef;color:#174e68;font-size:.85rem}
+@media(max-width:420px){.match-grid{grid-template-columns:1fr}.match-item{font-size:.9rem}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">✦ Educazione civica · Nucleo 1</div>
+<h1>Dai valori<br>ai fatti.</h1>
+<p>Cittadinanza e Costituzione · Un quaderno di bordo per seguire la lezione e riflettere sui diritti.</p>
+<div class="hero-mark"><span></span> PERCORSO IN 8 TAPPE</div>
+</div></header>
+<main>
+<div class="card intro">
+<div class="intro-title"><span class="intro-icon">🧭</span> Riprendiamo il filo</div>
+<p><b>Nella parte precedente della lezione</b> abbiamo ragionato su dignità, Costituzione e lavoro. Ecco un breve ripasso attraverso domande e risposte.</p>
+<div class="recap">
+<div class="recap-item"><b>1. Che cosa significa dignità?</b><p>Ogni persona ha valore e deve essere rispettata. La Costituzione richiama la dignità negli artt. 3, 36 e 41; è riconosciuta anche dalla Carta UE e dalla Dichiarazione universale dei diritti umani.</p></div>
+<div class="recap-item"><b>2. Perché la Costituzione è importante?</b><p>È al vertice delle fonti: le altre norme devono rispettarla. La Corte costituzionale può dichiarare illegittima una legge che la contraddice.</p></div>
+<div class="recap-item"><b>3. Che cosa rende dignitoso il lavoro?</b><p>Retribuzione adeguata, tutela, sicurezza e rispetto. La libertà d’impresa non può ledere dignità, sicurezza e libertà delle persone.</p></div>
+<div class="recap-item"><b>4. Quali tutele abbiamo nel lavoro e nello stage?</b><p>Contratto e CCNL regolano condizioni e diritti; contributi e assicurazioni offrono protezione. Anche durante stage e FSL ex PCTO sono previsti formazione, sicurezza e tutor.</p></div>
+<div class="recap-item"><b>5. Perché lavoratori e cittadini possono unirsi e partecipare?</b><p>Sindacati e sciopero permettono di far valere diritti; la partecipazione e le tutele si applicano anche ai lavori nuovi, come quello dei riders.</p></div>
+</div>
+<p>Ora segui le slide e, quando trovi una domanda nel quaderno, fermati e rispondi: bastano poche parole, ma prova a ragionare.</p>
+<div class="steps"><div class="step"><span class="step-icon">👀</span>Segui la slide</div><div class="step"><span class="step-icon">✍️</span>Scrivi la tua idea</div><div class="step"><span class="step-icon">➡️</span>Vai avanti</div></div>
+<p>Le risposte vengono salvate automaticamente <b>su questo telefono e browser</b>. Non sono inviate al docente.</p>
+<div class="navrow"><button class="btn secondary small" onclick="window.print()">🖨️ Stampa / PDF</button><button class="btn primary" onclick="startLesson()">Inizia la nuova lezione →</button></div>
+<div class="status" id="saveStatus">Salvataggio automatico attivo</div>
+</div>
+<div class="progressbox">
+<div class="progresslabel"><span id="progressText">Sezione 1 di 8</span><span id="percent">0% compilato</span></div>
+<div class="progressline"><div class="progressfill" id="progressFill"></div></div>
+<div class="module-nav" id="moduleNav"></div>
+</div>
+
+<section class="module active card" data-title="Caporalato e uguaglianza">
+<h2 data-icon="🌾">1. Dal caporalato all’uguaglianza</h2><div class="slide">CAPORALATO · UGUAGLIANZA · DISCRIMINAZIONI</div>
+<p class="desc">Compila mentre affrontiamo sfruttamento del lavoro, tappe dell’uguaglianza e discriminazioni.</p>
+<label class="q">In che cosa consiste il caporalato?</label><textarea data-key="s14"></textarea>
+<label class="q">Quale valore o diritto viene violato?</label><input type="text" data-key="s14value">
+<h3>Slide 15 · Una conquista per ogni data</h3>
+<div class="timeline"><strong>1946</strong><input type="text" data-key="s15_1946" placeholder="La conquista…"><strong>1960–63</strong><input type="text" data-key="s15_6063" placeholder="Il cambiamento…"><strong>1970</strong><input type="text" data-key="s15_1970" placeholder="La legge…"><strong>1975</strong><input type="text" data-key="s15_1975" placeholder="La riforma…"><strong>1978</strong><input type="text" data-key="s15_1978" placeholder="Il servizio…"></div>
+<label class="q">Slide 16 · Che differenza c’è tra discriminazione diretta e indiretta?</label><textarea data-key="s16difference"></textarea>
+<label class="q">Slide 17 · Uguaglianza formale significa…</label><textarea data-key="s17formal"></textarea>
+<label class="q">Slide 17 · Uguaglianza sostanziale significa…</label><textarea data-key="s17substantial"></textarea>
+<div class="callout gold"><b>Rifletti:</b> una regola uguale per tutti è sufficiente se le persone partono da condizioni diverse?</div>
+<textarea data-key="s17reflection" placeholder="La mia riflessione…"></textarea>
+</section>
+
+<section class="module card" data-title="Diritti sociali">
+<h2 data-icon="⚖️">2. Diritti sociali e Agenda 2030</h2><div class="slide">SLIDE 18–20</div>
+<p class="desc">Individua i diritti sociali e il collegamento tra Costituzione e Agenda 2030.</p>
+<label class="q">Slide 18 · Scrivi due esempi di diritti sociali.</label><input type="text" data-key="s18examples">
+<label class="q">Slide 18 · Perché i diritti sociali richiedono un intervento dello Stato?</label><textarea data-key="s18state"></textarea>
+<label class="q">Slide 20 · Qual è l’obiettivo 10 dell’Agenda 2030?</label><textarea data-key="s20goal"></textarea>
+<label class="q">Slide 20 · Perché l’Obiettivo 10 e l’art. 3, comma 2, della Costituzione sono collegati?</label><textarea data-key="s20link"></textarea>
+<div class="callout teal"><b>Parola chiave:</b> rimuovere gli ostacoli che impediscono un’uguaglianza reale.</div>
+</section>
+
+<section class="module card" data-title="Solidarietà e casi">
+<h2 data-icon="🤝">3. Solidarietà: un dovere e un’azione</h2><div class="slide">SLIDE 21–22</div>
+<label class="q">Slide 21 · Fai un esempio di solidarietà attraverso i servizi pubblici.</label><textarea data-key="s21public"></textarea>
+<label class="q">Slide 21 · Fai un esempio di solidarietà realizzata direttamente da una persona o da un gruppo.</label><textarea data-key="s21direct"></textarea>
+<label class="q">Slide 21 · Che cosa hanno in comune i due esempi?</label><textarea data-key="s21connection"></textarea>
+<h3>Slide 22 · Analizza un caso</h3>
+<div class="callout gold">A · Lavoro agricolo sfruttato. &nbsp; B · Stage che sostituisce un dipendente. &nbsp; C · Telecamere sui lavoratori. &nbsp; D · Edificio pubblico inaccessibile.</div>
+<label class="q">1. Scegli un caso (A, B, C o D).</label><input type="text" data-key="s22case" placeholder="Caso scelto">
+<label class="q">2. Quale diritto o valore è coinvolto?</label><textarea data-key="s22right"></textarea>
+<label class="q">3. Quale articolo o regola puoi collegare?</label><textarea data-key="s22law"></textarea>
+<label class="q">4. Quale soluzione o azione potrebbe aiutare? Abbina ogni caso alla possibile soluzione.</label>
+<p class="desc">Le soluzioni sono nella colonna di destra e sono indicate con un numero.</p>
+<div class="match-grid" role="group" aria-label="Abbina i casi alle soluzioni">
+  <div class="match-col"><h4>CASI</h4>
+    <div class="match-item"><b>A</b><span>Lavoro agricolo sfruttato</span></div>
+    <div class="match-item"><b>B</b><span>Stage che sostituisce un dipendente</span></div>
+    <div class="match-item"><b>C</b><span>Telecamere sui lavoratori</span></div>
+    <div class="match-item"><b>D</b><span>Edificio pubblico inaccessibile</span></div>
+  </div>
+  <div class="match-col"><h4>POSSIBILI SOLUZIONI</h4>
+    <div class="match-item"><b>1</b><span>Rendere l'ingresso accessibile, ad esempio con una rampa o un ascensore.</span></div>
+    <div class="match-item"><b>2</b><span>Lo stage deve essere formativo e non sostituire un dipendente; è prevista un'indennità.</span></div>
+    <div class="match-item"><b>3</b><span>Contrastare lo sfruttamento e garantire contratto e pagamento regolare della retribuzione.</span></div>
+    <div class="match-item"><b>4</b><span>Usare le telecamere solo per esigenze precise e nel rispetto delle regole previste.</span></div>
+  </div>
+</div>
+<label class="q">Inserisci gli abbinamenti (esempio: A–3, B–2…).</label><input type="text" data-key="s22match" placeholder="A–…, B–…, C–…, D–…">
+</section>
+
+<section class="module card" data-title="Bilanciare i diritti">
+<h2 data-icon="🧩">4. Quando i diritti si scontrano</h2><div class="slide">SLIDE 23–29</div>
+<label class="q">Slide 23 · Se due diritti inviolabili entrano in conflitto, uno deve prevalere sempre? Spiega brevemente.</label><textarea data-key="s23"></textarea>
+<label class="q">Slide 24 · Che cosa significa “bilanciare” due diritti?</label><textarea data-key="s24"></textarea>
+<label class="q">Slide 25 · Un post offensivo sui social può mettere in conflitto quali due diritti o valori?</label><textarea data-key="s25"></textarea>
+<h3>Slide 26 · Collega le situazioni ai motivi di tutela della salute collettiva</h3>
+<div class="callout teal">Quale problema di bilanciamento si pone durante un’epidemia tra libertà individuale e tutela della salute collettiva? Leggi gli esempi e abbina ciascuna situazione al motivo corrispondente.</div>
+<div class="match-grid" role="group" aria-label="Abbina situazioni e motivi di tutela della salute collettiva">
+  <div class="match-col"><h4>SITUAZIONI</h4>
+    <div class="match-item"><b>A</b><span>Una persona contagiosa vuole continuare a frequentare luoghi affollati.</span></div>
+    <div class="match-item"><b>B</b><span>In un periodo di diffusione di una malattia, vengono limitati temporaneamente alcuni assembramenti.</span></div>
+    <div class="match-item"><b>C</b><span>In una struttura sanitaria si chiede ai visitatori di rispettare alcune precauzioni.</span></div>
+  </div>
+  <div class="match-col"><h4>PERCHÉ SI INTERVIENE?</h4>
+    <div class="match-item"><b>1</b><span>Proteggere pazienti fragili e persone più esposte al rischio.</span></div>
+    <div class="match-item"><b>2</b><span>Ridurre il rischio che il contagio si diffonda ad altre persone.</span></div>
+    <div class="match-item"><b>3</b><span>Limitare occasioni di contagio, pur incidendo temporaneamente sulla libertà di riunirsi.</span></div>
+  </div>
+</div>
+<label class="q">Scrivi gli abbinamenti (esempio: A–2, B–3, C–1).</label><input type="text" data-key="s26match" placeholder="A–…, B–…, C–…">
+<label class="q">Riflessione · Come si può tutelare la salute collettiva senza limitare le libertà più del necessario?</label>
+<div class="callout gold"><b>Per aiutarti a riflettere, considera questi aspetti:</b><ul><li><b>Necessità:</b> limitare una libertà è davvero indispensabile?</li><li><b>Proporzionalità:</b> la limitazione è adeguata al pericolo?</li><li><b>Durata:</b> la limitazione deve durare solo finché è necessario?</li><li><b>Alternative:</b> esistono soluzioni meno restrittive?</li><li><b>Responsabilità:</b> quale ruolo hanno i comportamenti individuali nella protezione degli altri?</li></ul></div>
+<label class="q">Secondo me, il giusto equilibrio si trova quando… Fai un esempio concreto.</label><textarea data-key="s26reflection" placeholder="Secondo me… Per esempio…"></textarea>
+<label class="q">Slide 27 · Qual è una garanzia prevista per la libertà personale?</label><textarea data-key="s27"></textarea>
+<label class="q">Slide 28 · La libertà d’impresa è illimitata? Indica un limite.</label><textarea data-key="s28"></textarea>
+<fieldset><legend>Slide 29 · Bilanciare significa…</legend>
+<label class="choice"><input type="radio" name="s29" value="A" data-key="s29"> Far prevalere sempre il diritto più antico.</label>
+<label class="choice"><input type="radio" name="s29" value="B" data-key="s29"> Cercare una soluzione che sacrifichi il meno possibile entrambi i diritti.</label>
+<label class="choice"><input type="radio" name="s29" value="C" data-key="s29"> Far prevalere sempre la maggioranza.</label></fieldset>
+</section>
+
+<section class="module card" data-title="Diritti effettivi">
+<h2 data-icon="♿">5. I diritti diventano effettivi?</h2><div class="slide">SLIDE 30–33</div>
+<p class="desc">Il caso della scuola con un laboratorio inaccessibile a un compagno in carrozzina.</p>
+<label class="q">Slide 30 · Quali diritti o valori sono coinvolti?</label><textarea data-key="s30rights"></textarea>
+<label class="q">Slide 30 · Chi potrebbe avere un ruolo per risolvere il problema?</label><textarea data-key="s30who"></textarea>
+<div class="callout teal">Slide 31 · Abbina ogni situazione alla conseguenza: che cosa cambia quando le persone partecipano?</div>
+<div class="match-grid" role="group" aria-label="Abbina situazioni e conseguenze della partecipazione">
+  <div class="match-col"><h4>SITUAZIONI</h4>
+    <div class="match-item"><b>A</b><span>Un diritto è riconosciuto, ma le persone non segnalano i problemi che impediscono di esercitarlo.</span></div>
+    <div class="match-item"><b>B</b><span>Studenti e cittadini fanno presente un problema e propongono possibili soluzioni.</span></div>
+    <div class="match-item"><b>C</b><span>Si prendono decisioni senza ascoltare chi è direttamente interessato.</span></div>
+  </div>
+  <div class="match-col"><h4>CONSEGUENZE</h4>
+    <div class="match-item"><b>1</b><span>Le decisioni rischiano di non rispondere ai bisogni reali delle persone.</span></div>
+    <div class="match-item"><b>2</b><span>Il diritto può rimanere riconosciuto sulla carta, ma non essere pienamente esercitato.</span></div>
+    <div class="match-item"><b>3</b><span>Il problema diventa visibile e si possono cercare interventi per rendere effettivo il diritto.</span></div>
+  </div>
+</div>
+<label class="q">Scrivi gli abbinamenti (esempio: A–2, B–3, C–1).</label><input type="text" data-key="s31match" placeholder="A–…, B–…, C–…">
+<label class="q">Slide 31 · Ricorda un esempio storico in cui la partecipazione ha contribuito a trasformare un diritto.</label><textarea data-key="s31history"></textarea>
+<label class="q">Slide 33 · Che cosa potrebbe fare concretamente uno studente o un gruppo di studenti? Da dove partire?</label><div class="callout teal"><b>Per orientarti:</b> pensa a come un problema che riguarda una persona possa essere fatto conoscere anche agli altri e diventare una richiesta condivisa. Individua almeno un primo passo.</div><textarea data-key="s33action"></textarea>
+</section>
+
+<section class="module card" data-title="Strumenti e territorio">
+<h2 data-icon="🗳️">6. Gli strumenti del cittadino</h2><div class="slide">SLIDE 34–38</div>
+<label class="q">Slide 34 · Voto e associazioni: che cosa permettono di fare?</label><textarea data-key="s34vote"></textarea>
+<label class="q">Slide 34 · Petizione: a chi si può rivolgere e per quale scopo?</label><textarea data-key="s34petition"></textarea>
+<label class="q">Slide 34–35 · Iniziativa popolare: quante firme? Referendum abrogativo: quante firme e quale quorum?</label><textarea data-key="s34numbers"></textarea>
+<label class="q">Slide 36 · Scrivi uno strumento di partecipazione che puoi utilizzare a scuola e uno nel Comune.</label><textarea data-key="s36tools"></textarea>
+<label class="q">Slide 36 · Che cosa significa “bilancio partecipativo”?</label><textarea data-key="s36budget"></textarea>
+<label class="q">Slide 37 · Se non funziona l’ascensore di una scuola superiore, a chi ci si rivolgerebbe di norma?</label><input type="text" data-key="s37recipient">
+<fieldset><legend>Slide 38 · Quante firme servono per una proposta di legge d’iniziativa popolare?</legend>
+<label class="choice"><input type="radio" name="s38" value="5000" data-key="s38">5.000</label>
+<label class="choice"><input type="radio" name="s38" value="50000" data-key="s38">50.000</label>
+<label class="choice"><input type="radio" name="s38" value="500000" data-key="s38">500.000</label></fieldset>
+</section>
+
+<section class="module card" data-title="Dal problema all’azione">
+<h2 data-icon="💡">7. Dal problema all’azione</h2><div class="slide">SLIDE 39–40</div>
+<p class="desc">Scegli un caso e immagina una possibile azione. Non c’è una sola soluzione: conta motivarla.</p>
+<div class="callout gold">A · Marciapiede dissestato e inaccessibile. &nbsp; B · Pochi mezzi pubblici la sera. &nbsp; C · Area verde trasformata in discarica. &nbsp; D · Proposta di una nuova legge a tutela dei giovani lavoratori.</div>
+<label class="q">Caso scelto</label><input type="text" data-key="s39case" placeholder="A, B, C o D">
+<label class="q">Quale strumento useresti e a chi ti rivolgeresti?</label><textarea data-key="s39tool"></textarea>
+<h3>Slide 40 · Il metodo in cinque passi</h3>
+<label class="q">1 · Definire il problema: chi è colpito, dove, da quando?</label><textarea data-key="s40step1"></textarea>
+<label class="q">2 · Quale norma o diritto è coinvolto?</label><textarea data-key="s40step2"></textarea>
+<label class="q">3 · Chi è il destinatario competente?</label><textarea data-key="s40step3"></textarea>
+<label class="q">4 · Quale strumento è più adatto?</label><textarea data-key="s40step4"></textarea>
+<label class="q">5 · Come ci si può organizzare e verificare il risultato?</label><textarea data-key="s40step5"></textarea>
+</section>
+
+<section class="module card" data-title="Conclusione">
+<h2 data-icon="🎯">8. Cosa porto a casa</h2><div class="slide">SLIDE 41–42</div>
+<label class="q">Un concetto che oggi ho capito meglio.</label><textarea data-key="s42learn"></textarea>
+<label class="q">Un diritto o un valore che riguarda anche la mia vita.</label><textarea data-key="s42right"></textarea>
+<label class="q">Una piccola azione concreta che potrebbe migliorare una situazione ingiusta.</label><textarea data-key="s42action"></textarea>
+<div class="callout green"><b>Compito per casa · Una persona, una battaglia</b><br>Scegli una persona che si è impegnata per la pace, la libertà, la giustizia o l’uguaglianza. Fai una breve ricerca e scrivi un testo di 5–8 righe in cui presenti chi era, per quale causa si è battuta e perché hai scelto proprio lei.</div>
+<label class="q">La persona che ho scelto e la mia breve ricerca.</label><textarea data-key="homeperson" placeholder="Chi era? Per quale causa si è impegnata? Perché l’ho scelta?"></textarea>
+<div class="callout teal"><b>Hai finito!</b> Le tue risposte restano salvate su questo dispositivo. Puoi usare la stampa per conservarne una copia.</div>
+<div class="navrow"><button class="btn secondary small" onclick="window.print()">🖨️ Stampa / PDF</button><button class="btn primary" onclick="startLesson()">Inizia la nuova lezione →</button></div>
+<button class="btn secondary small" onclick="clearAnswers()" style="width:100%;margin-top:8px">Cancella tutte le risposte da questo dispositivo</button>
+</section>
+<footer>Quaderno digitale · Le risposte sono salvate localmente su questo dispositivo.</footer>
+</main>
+<div class="bottom" style="display:none"><button class="btn secondary" id="prev" onclick="move(-1)">← Copertina</button><button class="btn primary" id="next" onclick="move(1)">Prossima sezione →</button></div>
+<script>
+const STORAGE='quaderno_dai_valori_ai_fatti_v2';
+const modules=[...document.querySelectorAll('.module')];let current=0,started=false;
+function startLesson(){started=true;document.querySelector('.intro').style.display='none';document.querySelector('.progressbox').style.display='block';document.querySelector('.bottom').style.display='flex';show(0);}
+function load(){try{const data=JSON.parse(localStorage.getItem(STORAGE)||'{}');document.querySelectorAll('[data-key]').forEach(el=>{const v=data[el.dataset.key];if(v===undefined)return;if(el.type==='radio'||el.type==='checkbox')el.checked=(el.value===v);else el.value=v;});}catch(e){}}
+function save(){const data={};document.querySelectorAll('[data-key]').forEach(el=>{if(el.type==='radio'||el.type==='checkbox'){if(el.checked)data[el.dataset.key]=el.value;}else data[el.dataset.key]=el.value;});try{localStorage.setItem(STORAGE,JSON.stringify(data));document.getElementById('saveStatus').textContent='Salvato automaticamente · '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});}catch(e){document.getElementById('saveStatus').textContent='Salvataggio non disponibile in questo browser';}updateProgress();}
+document.querySelectorAll('[data-key]').forEach(el=>{el.addEventListener('input',save);el.addEventListener('change',save);});
+function show(i){current=Math.max(0,Math.min(modules.length-1,i));modules.forEach((m,j)=>m.classList.toggle('active',j===current));document.getElementById('prev').disabled=false;document.getElementById('prev').textContent=current===0?'← Copertina':'← Indietro';document.getElementById('next').textContent=current===modules.length-1?'Conclusione ✓':'Continua →';document.getElementById('progressText').textContent=`Sezione ${current+1} di ${modules.length}`;document.querySelectorAll('.dot').forEach((d,j)=>{d.classList.toggle('active',j===current);d.classList.toggle('done',j<current);});updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+function move(d){if(d<0&&current===0){started=false;modules.forEach(m=>m.classList.remove('active'));document.querySelector('.intro').style.display='block';document.querySelector('.progressbox').style.display='none';document.querySelector('.bottom').style.display='none';window.scrollTo({top:0,behavior:'smooth'});return;}if(current===modules.length-1&&d>0){document.getElementById('saveStatus').textContent='Fine del diario: risposte salvate su questo dispositivo.';return;}show(current+d);}
+function updateProgress(){const els=[...document.querySelectorAll('[data-key]')];const keys=[...new Set(els.map(e=>e.dataset.key))];let answered=0;keys.forEach(k=>{const group=els.filter(e=>e.dataset.key===k);if(group.some(e=>e.type==='radio'?e.checked:e.value.trim()))answered++;});const pct=keys.length?Math.round(answered/keys.length*100):0;document.getElementById('progressFill').style.width=pct+'%';document.getElementById('percent').textContent=pct+'% compilato';}
+function buildNav(){const nav=document.getElementById('moduleNav');modules.forEach((m,i)=>{const b=document.createElement('button');b.className='dot';b.textContent=i+1;b.title=m.dataset.title;b.onclick=()=>show(i);nav.appendChild(b);});}
+function clearAnswers(){if(confirm('Vuoi cancellare tutte le risposte salvate su questo dispositivo?')){localStorage.removeItem(STORAGE);document.querySelectorAll('[data-key]').forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=false;else el.value='';});save();show(0);}}
+buildNav();load();modules.forEach(m=>m.classList.remove('active'));document.querySelector('.progressbox').style.display='none';document.querySelector('.bottom').style.display='none';
+</script>
+</body></html>
